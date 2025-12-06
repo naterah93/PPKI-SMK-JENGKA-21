@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPKI SMK Jengka 21</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header & Banner */
+        header {
+            width: 100%;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .top-banner {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(rgba(25, 85, 154, 0.85), rgba(12, 45, 82, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            padding: 20px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+        }
+        
+        .logo i {
+            font-size: 40px;
+            color: #19559a;
+        }
+        
+        .school-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .school-info h2 {
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #ffcc00;
+        }
+        
+        .school-info p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin-top: 10px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: #19559a;
+            padding: 0 20px;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 18px 20px;
+            display: block;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background-color: #0d3b6e;
+        }
+        
+        .nav-links a.active {
+            background-color: #0d3b6e;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        
+        .welcome-section {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #19559a;
+            border-bottom: 3px solid #ffcc00;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img {
+            height: 200px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            color: #19559a;
+            margin-bottom: 10px;
+        }
+        
+        .card p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #19559a;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #0d3b6e;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0d3b6e;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 0 20px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #ffcc00;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .school-info h1 {
+                font-size: 2rem;
+            }
+            
+            .school-info h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 250px;
+                height: 100vh;
+                background-color: #19559a;
+                flex-direction: column;
+                padding-top: 80px;
+                transition: right 0.3s;
+                z-index: 1000;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links a {
+                padding: 15px 25px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .top-banner {
+                height: 250px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .top-banner {
+                height: 220px;
+                padding: 15px;
+            }
+            
+            .school-info h1 {
+                font-size: 1.6rem;
+            }
+            
+            .school-info h2 {
+                font-size: 1.3rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Banner -->
+    <header>
+        <div class="top-banner">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="school-info">
+                    <h1>PPKI SMK JENGKA 21</h1>
+                    <h2>PROGRAM PENDIDIKAN KHAS INTEGRASI</h2>
+                    <p>Menyediakan Pendidikan Berkualiti untuk Murid-Murid Berkeperluan Khas</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav>
+            <div class="nav-container">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> UTAMA</a></li>
+                    <li><a href="#"><i class="fas fa-info-circle"></i> TENTANG KAMI</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> GURU PPKI</a></li>
+                    <li><a href="#"><i class="fas fa-calendar-alt"></i> AKTIVITI</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i> GALERI</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> HUBUNGI</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section class="welcome-section">
+            <h2 class="section-title">SELAMAT DATANG KE PPKI SMK JENGKA 21</h2>
+            <p>Program Pendidikan Khas Integrasi (PPKI) di SMK Jengka 21 menyediakan pendidikan yang berkualiti dan komprehensif untuk murid-murid berkeperluan khas. Kami berkomitmen untuk membangunkan potensi setiap murid secara holistik dalam persekitaran yang inklusif dan menyokong.</p>
+            <p>Dengan pendekatan pengajaran yang disesuaikan, kami membantu setiap murid mencapai kemajuan mengikut kemampuan masing-masing dan menyediakan mereka untuk kehidupan yang berdikari dan bermakna.</p>
+        </section>
+        
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');"></div>
+                <div class="card-content">
+                    <h3>VISI & MISI</h3>
+                    <p>Visi: Menjadi pusat kecemerlangan pendidikan khas yang melahirkan insan seimbang dan berdikari.</p>
+                    <p>Misi: Memberi pendidikan berkualiti dan menyeluruh untuk perkembangan optimum murid berkeperluan khas.</p>
+                    <a href="#" class="btn">Baca Lagi</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80');"></div>
+                <div class="card-content">
+                    <h3>AKTIVITI TERKINI</h3>
+                    <p>Ikuti perkembangan aktiviti terkini PPKI SMK Jengka 21. Dari program akademik sehingga aktiviti kokurikulum dan kemahiran hidup.</p>
+                    <a href="#" class="btn">Lihat Aktiviti</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w-1400&q=80');"></div>
+                <div class="card-content">
+                    <h3>PENCAPAIAN MURID</h3>
+                    <p>Lihat pencapaian membanggakan murid-murid PPKI dalam pelbagai bidang seperti akademik, sukan, seni dan kemahiran hidup.</p>
+                    <a href="#" class="btn">Lihat Pencapaian</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>PPKI SMK JENGKA 21</h3>
+                <p>Program Pendidikan Khas Integrasi<br>
+                SMK Jengka 21<br>
+                26400 Bandar Jengka, Pahang</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>HUBUNGI KAMI</h3>
+                <ul>
+                    <li><i class="fas fa-phone"></i> 09-123 4567</li>
+                    <li><i class="fas fa-envelope"></i> ppki@smkjengka21.edu.my</li>
+                    <li><i class="fas fa-clock"></i> Isnin - Jumaat: 7:30 pagi - 4:00 petang</li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>PAUTAN PANTAS</h3>
+                <ul>
+                    <li><a href="#">Portal Rasmi SMK Jengka 21</a></li>
+                    <li><a href="#">Kementerian Pendidikan Malaysia</a></li>
+                    <li><a href="#">JPN Pahang</a></li>
+                    <li><a href="#">PPD Maran</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 PPKI SMK Jengka 21. Semua Hak Cipta Terpelihara.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            document.getElementById('navLinks').classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+        
+        // Add active class to current page link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPage) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
